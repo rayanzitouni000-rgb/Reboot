@@ -1,0 +1,5 @@
+build/
+shots/
+tools/node_modules/
+tools/package-lock.json
+*.log
