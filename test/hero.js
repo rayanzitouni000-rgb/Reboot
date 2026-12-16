@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 960, height: 540 } });
+  const errs = []; p.on('pageerror', e => errs.push('PAGEERR ' + e.message + '\n' + e.stack)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.goto('file://' + process.cwd() + '/build/full/index.html'); await p.waitForTimeout(600);
+  const ph = +(process.argv[2] || 1), w = +(process.argv[3] || 1);
+  await p.evaluate(([ph, w]) => { Save.data = Save.newGame(0); Save.data.phase = ph; if (ph >= 2) Save.data.abilities.arm2 = true; if (ph >= 3) { Save.data.abilities.cannon = true; Save.data.abilities.dash = true; } Save.data.tod = 0.45; G.start(w - 1, 0); Scenes.go('play'); G.player.inv = 0; }, [ph, w]);
+  await p.waitForTimeout(800);
+  const shot = async n => p.screenshot({ path: 'shots/h_' + n + '.png' });
+  await shot('idle');
+  await p.keyboard.down('ArrowRight'); await p.waitForTimeout(500); await shot('run'); await p.keyboard.up('ArrowRight');
+  await p.mouse.move(700, 200); await p.mouse.down(); await p.waitForTimeout(60); await shot('aim_up'); await p.mouse.up(); await p.waitForTimeout(200);
+  await p.mouse.move(800, 420); await p.mouse.down(); await p.waitForTimeout(80); await shot('aim_down'); await p.mouse.up();
+  await p.waitForTimeout(500);
+  for (let i = 0; i < 3; i++) { await p.keyboard.press('KeyJ'); await p.waitForTimeout(90); } await shot('melee');
+  await p.waitForTimeout(600); await p.keyboard.press('Space'); await p.waitForTimeout(150); await shot('jump');
+  await p.waitForTimeout(800);
+  const info = await p.evaluate(() => ({ x: G.player.x, y: G.player.y, ground: G.player.ground, en: G.player.en, bullets: G.bullets.length }));
+  console.log(JSON.stringify(info));
+  console.log(errs.join('\n')); await b.close();
+})();

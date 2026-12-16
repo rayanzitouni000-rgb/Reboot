@@ -1,0 +1,13 @@
+W4L1 exit=OK reach=311/314 frags=110 nodes=641 30231ms
+W4L2 exit=OK reach=326/329 frags=110 nodes=592 13229ms
+W4L3 exit=OK reach=339/342 frags=110 nodes=614 12468ms
+W4L4 exit=OK reach=356/359 frags=110 nodes=641 14992ms
+W4L5 exit=OK reach=371/374 frags=110 nodes=762 13918ms
+W7L3 exit=OK reach=416/419 frags=111 nodes=762 24652ms
+W7L4 exit=OK reach=335/338 frags=111 nodes=648 14316ms
+W7L5 exit=OK reach=333/336 frags=111 nodes=657 11635ms
+W8L1 exit=OK reach=295/298 frags=111 nodes=690 12854ms
+W8L2 exit=OK reach=298/301 frags=111 nodes=612 14029ms
+W8L3 exit=OK reach=348/351 frags=111 nodes=792 17412ms
+W8L4 exit=OK reach=330/333 frags=111 nodes=796 15686ms
+W8L5 exit=OK reach=318/321 frags=111 nodes=706 10493ms
