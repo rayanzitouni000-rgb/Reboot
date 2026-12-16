@@ -13,8 +13,10 @@ Produit `build/full/index.html` (jeu complet) et `build/demo/index.html` (démo)
 ## Structure
 
 - `src/` : code du jeu, concaténé dans l'ordre des noms de fichiers.
-- `fonts/` : polices [Fontsource](https://github.com/fontsource/fontsource) (SIL OFL 1.1, licences dans le dossier) : Jersey 10, Pixelify Sans, Chakra Petch, Share Tech Mono.
+- `fonts/` : polices [Fontsource](https://github.com/fontsource/fontsource) (SIL OFL 1.1, licences dans le dossier) : Orbitron, Rajdhani, Share Tech Mono.
 - `test/` : tests automatiques Playwright (`node test/horde.js`, `node test/fly.js`, `node test/flow.js`, `node test/ui.js`).
+- `voice/` : voix radio japonaises (ElevenLabs, voix Yamato) : prise d'origine, découpe (`cut.py`) et répliques (`clips/`).
+- `historique-git.bundle` : historique git complet (`git clone historique-git.bundle`).
 - `tools/` : installation des paquets Fontsource (`npm install` dans ce dossier).
 
 ## Commandes
