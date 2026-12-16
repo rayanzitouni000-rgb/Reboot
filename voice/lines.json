@@ -1,0 +1,45 @@
+{
+  "source": "ElevenLabs eleven_v4, voix Yamato (WS5V1vTIpnh4YmfszI30), une prise, 16/12/2026",
+  "cuts": {
+    "reboot": [
+      0.1,
+      1.4,
+      "システム、再起動。 (Système, redémarrage.)"
+    ],
+    "reinforce": [
+      1.62,
+      3.12,
+      "敵の増援、接近中！ (Renforts ennemis en approche !)"
+    ],
+    "orbital": [
+      3.5,
+      5.04,
+      "軌道爆撃、投下する！ (Frappe orbitale, largage !)"
+    ],
+    "supply": [
+      5.45,
+      6.8,
+      "補給物資、投下！ (Ravitaillement, largage !)"
+    ],
+    "extract": [
+      7.05,
+      9.12,
+      "脱出を要請した。持ちこたえろ！ (Extraction demandée. Tenez bon !)"
+    ],
+    "shuttle": [
+      9.45,
+      11.13,
+      "シャトル到着。乗り込め！ (Navette arrivée. Embarquez !)"
+    ],
+    "energy": [
+      11.42,
+      12.46,
+      "エネルギー切れ！ (Plus d'énergie !)"
+    ],
+    "done": [
+      12.7,
+      13.6,
+      "任務完了。 (Mission accomplie.)"
+    ]
+  }
+}
