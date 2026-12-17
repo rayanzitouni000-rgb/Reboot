@@ -137,7 +137,7 @@ function initEnemySprites() {
   ESPR.spider = new SpriteSet([
     ['......hHHHHh......', '....hHLLLLLLHh....', '...hHLSSSSSSLHh...', '..hHHSSSSSSSSHrR..', '..hHHHHHHHHHHHrr..', '...MMMMMMMMMMMM...', '..M.M..M..M..M.M..', '.M..M..M..M..M..M.', 'M...M...M.M..M...M', '...M....M..M....M.'],
     ['......hHHHHh......', '....hHLLLLLLHh....', '...hHLSSSSSSLHh...', '..hHHSSSSSSSSHrR..', '..hHHHHHHHHHHHrr..', '...MMMMMMMMMMMM...', '...MM..M..M..MM...', '..M.M...MM...M.M..', '.M...M..MM..M...M.', 'M....M......M....M']],
-    { H: '#6b5446', L: '#a3836a', S: '#87695a', h: '#3f3029', M: '#2a211c', r: '#ff5a3a', R: '#ffc0a0' });
+    { H: '#4c525e', L: '#ff8a3a', S: '#d0561e', h: '#262a32', M: '#15181d', r: '#ff3a2a', R: '#ffd0a0' });
   ESPR.drone = new SpriteSet([
     ['PPPPPPP..PPPPPPP', '.......MM.......', '.......MM.......', '....hHHHHHHh....', '...hHLLLLLLHh...', '..hHLHHHHHHHHh..', '..HHVVVVVVVVHH..', '..HHVVVrRrVVHH..', '..HHVVVVVVVVHH..', '...hHHHHHHHHh...', '....MM.YY.MM....', '....M......M....', '...M........M...'],
     ['...PPPP..PPPP...', '.......MM.......', '.......MM.......', '....hHHHHHHh....', '...hHLLLLLLHh...', '..hHLHHHHHHHHh..', '..HHVVVVVVVVHH..', '..HHVVVrRrVVHH..', '..HHVVVVVVVVHH..', '...hHHHHHHHHh...', '....MM.YY.MM....', '....M......M....', '....M......M....']],
@@ -146,7 +146,7 @@ function initEnemySprites() {
   ESPR.armored = new SpriteSet([
     armA.concat(['....hBBh...hBBh..sSSSb', '....hBBh...hBBh..sSSSb', '....MMMM...MMMM..sSSSb', '....hBBh...hBBh...SSb.', '....hBBh...hBBh.......', '...MMMMMM.MMMMMM......']),
     armA.concat(['....hBBh...hBBh..sSSSb', '....hBBh...MMMM..sSSSb', '....MMMM...hBBh..sSSSb', '....hBBh...hBBh...SSb.', '...MMMMMM..hBBh.......', '..........MMMMMM......'])],
-    { B: '#55697c', b: '#34424f', l: '#8ea8c0', h: '#26313c', M: '#1a222a', r: '#ff4a3a', Y: '#e0a020', S: '#7894ad', s: '#c8deef' });
+    { B: '#4c525e', b: '#30353f', l: '#ff8a3a', h: '#20242c', M: '#15181d', r: '#ff3a2a', Y: '#ffcf3a', S: '#8a929e', s: '#d8dee6' });
   const huntTop = ['....hHHHHh....', '...hHLLLLHh...', '...hHVVVrRh...', '...hHHHHHHh...', '....hMMMMh....', '..hBBBBBBBh...', '.hBlllBBBBBhKK', '.hBlBBBBBBBhK.', '.hBBBPPPBBBh..', '..hBBBBBBBh...', '...MMMMMMM....'];
   ESPR.hunter = new SpriteSet([
     huntTop.concat(['...hBh.hBh....', '...hBh..hBh...', '..hBh....hBh..', '..MM......MM..']),
@@ -156,9 +156,9 @@ function initEnemySprites() {
   ESPR.titan = new SpriteSet([
     titTop.concat(['MMMM.....hHHHh...hHHHh.....MMMM', '.........MMMMM...MMMMM..........', '.........hHHHh...hHHHh..........', '.........hHHHh...hHHHh..........', '.........hHHHh...hHHHh..........', '........hHHHHHh.hHHHHHh.........', '........MMMMMMM.MMMMMMM.........']),
     titTop.concat(['MMMM.....hHHHh...MMMMM.....MMMM', '.........MMMMM...hHHHh..........', '.........hHHHh...hHHHh..........', '.........hHHHh..hHHHHHh.........', '.........hHHHh..MMMMMMM.........', '........hHHHHHh.................', '........MMMMMMM.................'])],
-    { H: '#5a5048', h: '#2e2620', L: '#8a7a66', M: '#1e1814', V: '#100808', r: '#ff3a2a', R: '#ffb08a', O: '#ff7a3a', o: '#ffd06a' });
+    { H: '#4c525e', h: '#262a32', L: '#ff8a3a', M: '#15181d', V: '#100808', r: '#ff3a2a', R: '#ffd0a0', O: '#ff6a2a', o: '#ffd06a' });
   ESPR.turret = new SpriteSet([['....hHHHHHHh....', '...hHLLLLLLHh...', '...hHHHHHHHHh...', '..hMMMMMMMMMMh..', '.hHHHHHHHHHHHHh.', '.hHYMYMYMYMYMHh.', 'hHHHHHHHHHHHHHHh', 'MMMMMMMMMMMMMMMM']],
-    { H: '#3c464e', h: '#20282e', L: '#6a7882', M: '#161c20', Y: '#e0a020' });
+    { H: '#4c525e', h: '#262a32', L: '#ff8a3a', M: '#15181d', Y: '#ffcf3a' });
 }
 
 function enemyFrame(e, speed) { return Math.floor(e.t * (speed || 8)) % 2; }
@@ -182,7 +182,7 @@ Turret.prototype.draw = function (ctx, cam) {
   const spr = c ? null : ESPR.turret; if (spr) spr.draw(ctx, x - 1, y + 5, 0, 1, this.flash > 0); else { ctx.save(); ctx.translate(x + 8, y + 5); ctx.scale(1, -1); ESPR.turret.draw(ctx, -9, -5, 0, 1, this.flash > 0); ctx.restore(); }
   const cx = x + 8, cy = c ? y + 8 : y + 6;
   ctx.strokeStyle = '#0b0f14'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(this.aim) * 10, cy + Math.sin(this.aim) * 10); ctx.stroke();
-  ctx.strokeStyle = '#4a565e'; ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = '#7a8892'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.strokeStyle = '#4c525e'; ctx.lineWidth = 3; ctx.stroke(); ctx.strokeStyle = '#ff8a3a'; ctx.lineWidth = 1; ctx.stroke();
   ctx.fillStyle = '#0b0f14'; ctx.fillRect(cx - 3, cy - 3, 6, 6); ctx.fillStyle = '#56646e'; ctx.fillRect(cx - 2, cy - 2, 4, 4);
   R_(ctx, cx - 1, cy - 1, 2, 2, this.hacked ? '#6ff' : (this.burst > 0 ? '#ffd04a' : '#ff4a3a'));
   this.drawHp(ctx, cam);

@@ -18,10 +18,9 @@ const EXTRA_ENEMIES = [
   ['swarm', 'sniper', 'roller'],            // sky fortress
   ['roller', 'leaper', 'sniper', 'swarm']   // core
 ];
-const MON_PAL = [
-  { a: '#8a5a3a', b: '#5a3a24', c: '#c08a58' }, { a: '#6a6e78', b: '#3c3f46', c: '#a0a6b0' }, { a: '#4a5a7a', b: '#2a3448', c: '#7a90b8' }, { a: '#4a6a3a', b: '#2a3e22', c: '#7aa05a' },
-  { a: '#6a8aa8', b: '#3a5068', c: '#b0d0ea' }, { a: '#7a4a3a', b: '#4a2a22', c: '#c07050' }, { a: '#6a6a90', b: '#3a3a58', c: '#a8a8d0' }, { a: '#5a4a7a', b: '#33284a', c: '#9a80c8' }
-];
+// one machine army in every world: gunmetal bodies, signal-orange plates (enemy colour code)
+const ARMY_PAL = { a: '#565d6a', b: '#262a32', c: '#ff8a3a' };
+const MON_PAL = [0, 1, 2, 3, 4, 5, 6, 7].map(() => ARMY_PAL);
 const OUT = '#0b0d12';
 function px(ctx, x, y, w, h, c) { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); }
 
@@ -65,10 +64,10 @@ class Leaper extends Enemy {
     if (air) { px(ctx, x + 1, y + 8, 4, 3, OUT); px(ctx, x + 9, y + 8, 4, 3, OUT); px(ctx, x + 2, y + 9, 2, 1, D); px(ctx, x + 10, y + 9, 2, 1, D); }
     else { px(ctx, x, y + 9, 5, 3, OUT); px(ctx, x + 9, y + 9, 5, 3, OUT); px(ctx, x + 1, y + 10, 3, 1, D); px(ctx, x + 10, y + 10, 3, 1, D); }
     px(ctx, x + 1, y + 2 + cr, 12, 8 - cr, OUT); px(ctx, x + 2, y + 3 + cr, 10, 6 - cr, B); px(ctx, x + 2, y + 3 + cr, 10, 1, Hh); px(ctx, x + 2, y + 8, 10, 1, D);
-    const ex = f > 0 ? x + 8 : x + 2; px(ctx, ex, y + cr, 4, 4, OUT); px(ctx, ex + 1, y + 1 + cr, 2, 2, '#ffe04a'); px(ctx, ex + (f > 0 ? 2 : 1), y + 1 + cr, 1, 1, '#1a1a1a');
+    const ex = f > 0 ? x + 8 : x + 2; px(ctx, ex, y + cr, 4, 4, OUT); px(ctx, ex + 1, y + 1 + cr, 2, 2, '#ff4a3a'); px(ctx, ex + (f > 0 ? 2 : 1), y + 1 + cr, 1, 1, '#1a1a1a');
     px(ctx, f > 0 ? x + 12 : x - 1, y + 6, 3, 1, OUT);
   }
-  light(ctx, cam) { const ex = this.face > 0 ? this.x + 10 : this.x + 4; glowDot(ctx, ex - cam.x, this.y + 2 - cam.y, 6, '255,220,80', 0.5); }
+  light(ctx, cam) { const ex = this.face > 0 ? this.x + 10 : this.x + 4; glowDot(ctx, ex - cam.x, this.y + 2 - cam.y, 7, '255,70,50', 0.55); }
 }
 
 class Sniper extends Enemy {
